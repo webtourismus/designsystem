@@ -1,5 +1,18 @@
 # CHANGES
 
+##### 2026-12-10 1.6.0
+
+- CHANGE: Scroll animations (`data-aos`) no longer need the AOS library (unmaintained since
+  2018). A small script in `js/aos.js` adds the class `aos-animate` like AOS did (offset 120px,
+  resets when scrolled back up). Existing markup, `css/aos.css` values and project CSS keep working.
+- NEW: Animations `fade-up-soft` (30px instead of 100px), `zoom-out`, `reveal-right` and
+  `reveal-up` (uncovered with `clip-path`), `children-stagger` (children fade in one after
+  another). `children-sideward` is unchanged.
+- NEW: Background image effects with `data-bg-effect` on the bg-wrapper: `parallax` and `zoom`.
+  CSS scroll-driven animations only: browsers without support show the static image.
+- BUGFIX: Elements skipped by a jump (anchor link, reload further down) now animate as well.
+- Admin pages show animated elements right away. All effects respect "reduce motion".
+
 ##### 2026-11-05 1.5.8
 
 - BUGFIX: Twig filter `remove_from_svg` failed on PHP 8 when classes remained

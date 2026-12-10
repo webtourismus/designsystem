@@ -15,3 +15,42 @@
   height: 100%;
   object-fit: cover;
 }
+
+/**
+ * Scroll effects for background images (data-bg-effect on the bg-wrapper).
+ * - parallax: the image moves slower than the content.
+ * - zoom: the image zooms out slowly while the section scrolls through.
+ * CSS scroll-driven animations only. Browsers without support and
+ * "reduce motion" show the static image.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    :where(html:not(.no-js)) [data-bg-effect] {
+      view-timeline-name: --designsystem-bg;
+    }
+    :where(html:not(.no-js)) [data-bg-effect] > .field--view-mode--layout_bg {
+      overflow: hidden;
+    }
+    :where(html:not(.no-js)) [data-bg-effect='parallax'] > .field--view-mode--layout_bg > picture {
+      top: -15%;
+      bottom: -15%;
+      animation: designsystem-bg-parallax linear both;
+      animation-timeline: --designsystem-bg;
+    }
+    :where(html:not(.no-js)) [data-bg-effect='zoom'] > .field--view-mode--layout_bg > picture {
+      animation: designsystem-bg-zoom linear both;
+      animation-timeline: --designsystem-bg;
+    }
+  }
+}
+@keyframes designsystem-bg-parallax {
+  from { transform: translateY(-11%); }
+  to { transform: translateY(11%); }
+}
+@keyframes designsystem-bg-zoom {
+  from { transform: scale(1.2); }
+  to { transform: scale(1); }
+}
+.is-backend [data-bg-effect] > .field--view-mode--layout_bg > picture {
+  animation: none;
+}
