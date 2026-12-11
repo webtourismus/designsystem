@@ -1,5 +1,5 @@
 layout_background_image:
-  version: 1.6.0
+  version: 1.6.1
   css:
     theme:
       'css/layout_background_image.css': {}

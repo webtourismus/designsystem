@@ -1,5 +1,11 @@
 # CHANGES
 
+##### 2026-12-11 1.6.1
+
+- CHANGE: Background image effect `parallax` moves the image further: 45% of the section
+  height in total instead of about 29%. The image is 150% of the section height, so no edge
+  becomes visible.
+
 ##### 2026-12-10 1.6.0
 
 - CHANGE: Scroll animations (`data-aos`) no longer need the AOS library (unmaintained since

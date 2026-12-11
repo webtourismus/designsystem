@@ -32,8 +32,8 @@
       overflow: hidden;
     }
     :where(html:not(.no-js)) [data-bg-effect='parallax'] > .field--view-mode--layout_bg > picture {
-      top: -15%;
-      bottom: -15%;
+      top: -25%;
+      bottom: -25%;
       animation: designsystem-bg-parallax linear both;
       animation-timeline: --designsystem-bg;
     }
@@ -44,8 +44,8 @@
   }
 }
 @keyframes designsystem-bg-parallax {
-  from { transform: translateY(-11%); }
-  to { transform: translateY(11%); }
+  from { transform: translateY(-15%); }
+  to { transform: translateY(15%); }
 }
 @keyframes designsystem-bg-zoom {
   from { transform: scale(1.2); }
